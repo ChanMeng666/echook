@@ -12,10 +12,10 @@ The two editors expose the status line in **fundamentally different** ways, and 
 | Editor | Mechanism | What echook does |
 |---|---|---|
 | **Claude Code** | Runs a **command script** and prints whatever it returns (`bin/audio-hooks-statusline.py`, registered in `~/.claude/settings.json`). | **Renders** the whole line. echook can show any segment it wants. |
-| **Codex** | Renders only a **fixed list of built-in item IDs** under `[tui].status_line` / `[tui].terminal_title` in `~/.codex/config.toml`. No command/script hook (open feature request [openai/codex#17827](https://github.com/openai/codex/issues/17827)). | **Curates** that fixed list. echook *cannot* render custom text or new segments in Codex — it can only pick/order/de-duplicate the built-in IDs so the line stops truncating. |
+| **Codex** | Renders built-in item IDs under `[tui].status_line` / `[tui].terminal_title`. Since 0.171.0 an **experimental**, opt-in MCP status-line provider can render custom content. | **Curates** the built-in list. echook does not yet ship an MCP provider for Codex. |
 | **Cursor** | IDE: none. CLI (`cursor-agent`): a custom `statusLine` command exists upstream but is unverified — see below. | — |
 
-If you remember nothing else: **Claude Code = render (rich, 33 segments); Codex = curate (fixed menu).**
+If you remember nothing else: **Claude Code = echook renders; Codex = echook curates built-in items.** Codex's experimental provider route is separate.
 
 ## Claude Code
 
@@ -131,12 +131,14 @@ screen. Details: [EVENT_BEHAVIOR_NOTES.md](EVENT_BEHAVIOR_NOTES.md#a-plugin-leve
 
 ## Codex (curation only)
 
-Codex accepts only fixed built-in item IDs; echook **curates**, it does not render. Two `[tui]` arrays are curated, `status_line` (footer) and `terminal_title`, via `audio-hooks statusline codex show|preview|apply` (presets `minimal|balanced|full`, `--target status_line|terminal_title|both`, or `--items a,b,c`).
+echook currently **curates** Codex's built-in item IDs; it does not render a Codex footer. Two `[tui]` arrays are curated, `status_line` (footer) and `terminal_title`, via `audio-hooks statusline codex show|preview|apply` (presets `minimal|balanced|full`, `--target status_line|terminal_title|both`, or `--items a,b,c`).
+
+Codex 0.171.0 introduced an experimental custom status line through an MCP provider, guarded by `features.tui_extensions_statusline` (off by default in 0.174.0). A provider advertises a status-line resource in `tools/list` and serves the displayed thread snapshot through `resources/read`; it is not a command-backed status-line script. echook has no provider or install path for this API yet. Building one would add a persistent stdio MCP server and a new configuration surface, so it needs its own implementation and a live Codex TUI test before it can replace curation. See [the Codex 0.174.0 bundled provider guide](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md).
 
 - `apply` backs up `config.toml` to a timestamped `.echook-*.bak` sibling first, then
   makes a surgical edit: only the targeted array (and, if absent, a `[tui]` header) changes. When `tomllib` is available (Python 3.11+) the result is parse- and round-trip-validated before writing. Restart Codex (or run `/statusline`) to reload.
 - `--items` rejects unknown IDs with `INVALID_USAGE`. Accepted IDs were verified
-  against the Codex source at `rust-v0.160.1` (`codex-rs/tui/src/bottom_pane/status_line_setup.rs` and `title_setup.rs`), the latest stable on 2026-10-07; the list was originally recovered from the 0.143 binary and no 0.143 ID was dropped, so older installs still validate. An ID valid for only one target is ignored by Codex on the other; echook validates against the union and does not check the target.
+  against the Codex source at `rust-v0.174.0` (`codex-rs/tui/src/bottom_pane/status_line_setup.rs` and `title_setup.rs`), the latest stable on 2026-12-06; the list was originally recovered from the 0.143 binary and no 0.143 ID was dropped, so older installs still validate. `profile`, `provider` and its `model-provider` alias are available for the status line in 0.174.0. An ID valid for only one target is ignored by Codex on the other; echook validates against the union and does not check the target.
 - Aliases Codex still parses to the same item are accepted by echook (Codex writes the
   canonical name back). `approval` is an alias of `approval-mode`, not a canonical ID.
 - An item ID with no value is simply not drawn (`git-branch` outside a git repo,

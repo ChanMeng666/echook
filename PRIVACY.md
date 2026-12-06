@@ -2,7 +2,7 @@
 
 **echook** (the `audio-hooks` plugin for Claude Code, Cursor and Codex)
 
-Effective date: 2026-10-04
+Effective date: 2026-12-06
 
 echook is open-source software that runs entirely on your own computer. Its maintainer operates no server, no account system and no analytics service for it, and never receives any data from your use of it. This page explains what the software handles on your machine, the one case in which data leaves your machine, and how to control both.
 
@@ -17,7 +17,7 @@ The source code is the reference for everything stated here. Where this page and
 
 ## What echook processes on your computer
 
-Your editor (Claude Code, Cursor or Codex) starts echook's hook runner when a lifecycle event occurs and passes it a description of that event. Depending on the event, that description can include the event name, a session identifier, the working directory, the name and input of a tool, an error message, and the text of the assistant's last message.
+Your editor (Claude Code, Cursor or Codex) starts echook's hook runner when a lifecycle event occurs and passes it a description of that event. Codex also calls the `SessionStart` hook for a forked thread. Depending on the event, that description can include the event name, a session identifier, the working directory, the name and input of a tool, an error message, and the text of the assistant's last message.
 
 echook uses this information to decide whether to play a sound, show a desktop notification, speak a phrase, or send a webhook message. It does not read your conversation transcript or history, and it does not keep the event description after the event has been handled, except for what is listed under "What echook stores on your computer".
 

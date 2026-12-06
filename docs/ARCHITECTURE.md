@@ -57,7 +57,7 @@ When stdin carries both `context_window.used_percentage` and `context_window.con
 
 A sudden jump after `/model` is not a bug: the percentage is `current_tokens / context_window_size`, so moving from a 1M window to a 200K one keeps the tokens and shrinks the denominator 5x. `CLAUDE_HOOKS_DEBUG=1` makes the status line write the last stdin JSON to `${state_dir}/statusline.last_input.json` (may contain paths and the last assistant message).
 
-Width: `COLUMNS` is the full terminal width, the usable width is smaller (registered `padding`, the rightmost cell), so `WIDTH_SAFETY_MARGIN` is 8 columns since v6.3.1 (was 4) and `statusline install` registers `padding: 0`. Claude Code exports `COLUMNS` from v2.1.153; before that the script falls back to 80. The subscription plan name is not exposed to status line scripts, so it is not rendered. Codex's status line is not command-backed (openai/codex#17827 asks for it); echook only curates the fixed `[tui]` item lists by surgical text edit (`_codex_apply_tui_array`), never round-tripping the TOML.
+Width: `COLUMNS` is the full terminal width, the usable width is smaller (registered `padding`, the rightmost cell), so `WIDTH_SAFETY_MARGIN` is 8 columns since v6.3.1 (was 4) and `statusline install` registers `padding: 0`. Claude Code exports `COLUMNS` from v2.1.153; before that the script falls back to 80. The subscription plan name is not exposed to status line scripts, so it is not rendered. Codex's built-in status line is not command-backed; echook curates its fixed `[tui]` item lists by surgical text edit (`_codex_apply_tui_array`), never round-tripping the TOML. Codex 0.171.0 added an experimental MCP provider route for custom status lines, which echook has not implemented.
 
 ## Cursor integration
 

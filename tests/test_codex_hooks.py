@@ -290,7 +290,7 @@ class TestResolveDataDirCodexFallback(unittest.TestCase):
 
 class TestCodexTemplateValidity(unittest.TestCase):
     """The bundled codex-hooks/hooks.json template must register exactly the
-    ten events Codex supports, every command must end with `--invoker codex`,
+    ten events shared with older Codex releases; every command must end with `--invoker codex`,
     and no command must reference an unsupported audio-hooks canonical name.
     """
 
@@ -318,6 +318,9 @@ class TestCodexTemplateValidity(unittest.TestCase):
         for entry in self.doc["hooks"]["Stop"]:
             for handler in entry["hooks"]:
                 self.assertNotIn("async", handler)
+
+    def test_session_start_matches_fork(self):
+        self.assertIn("fork", self.doc["hooks"]["SessionStart"][0]["matcher"].split("|"))
 
     def test_ten_supported_events_present(self):
         events = set(self.doc.get("hooks", {}).keys())
@@ -380,6 +383,9 @@ class TestCodexPluginTemplateValidity(unittest.TestCase):
         for entry in self.doc["hooks"]["Stop"]:
             for handler in entry["hooks"]:
                 self.assertNotIn("async", handler)
+
+    def test_plugin_session_start_matches_fork(self):
+        self.assertIn("fork", self.doc["hooks"]["SessionStart"][0]["matcher"].split("|"))
 
     def test_plugin_template_uses_plugin_root_runner(self):
         text = CODEX_PLUGIN_TEMPLATE.read_text(encoding="utf-8")

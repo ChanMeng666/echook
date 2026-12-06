@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > Historical entries below this point use the project's previous name. They are preserved verbatim as a record of what was shipped at the time. The rename to **echook** landed in 5.2.1 — see that entry for the full mitigation guidance.
 
+## [7.2.5] - Unreleased
+
+### Changed
+
+- Codex `SessionStart` now includes the `fork` source, so an enabled session-start notification can fire when a thread is forked.
+- Codex status-line curation accepts `profile`, `provider` and the `model-provider` alias added since the previous upstream sync.
+
+### Verified
+
+- Reviewed Codex stable 0.174.0's tagged hook schema and status-line enum against the current hook reference. The existing tool matchers still cover shell, unified exec, file edits and MCP tools. The upstream schema exposes 12 events; echook intentionally omits `Interrupt`, and the hook reference's `PreModelRequest` and `PostModelRequest` are not in the stable schema yet.
+- Corrected the Codex status-line documentation: 0.171.0 introduced an experimental MCP provider route for custom content. echook still curates built-in items and does not yet ship a provider.
+
+**Not yet verified:** the new `fork` notification and status-line items in a live Codex session.
+
 ## [7.2.4] - 2026-11-17
 
 ### Security
