@@ -91,7 +91,7 @@ Install with `audio-hooks statusline install` (then restart Claude Code); `unins
 
 The line follows the agent in view: on a subagent's transcript it shows that agent's model, effort and context, marked `▸` (measured on Claude Code 2.1.314). If it stays on the main agent, run `audio-hooks statusline show` and do what its `next_steps` says.
 
-**Codex cannot render custom status text.** It draws only a fixed list of built-in item IDs; echook curates them. For a cut-off Codex bar: `audio-hooks statusline codex apply --preset balanced` (`--target terminal_title|both`, `codex show`, `codex preview`), then restart Codex or run `/statusline`.
+**echook currently curates Codex's built-in status-line IDs.** Codex 0.171.0+ also has an experimental MCP status-line provider API, but echook does not ship a provider. For a cut-off built-in Codex bar: `audio-hooks statusline codex apply --preset balanced` (`--target terminal_title|both`, `codex show`, `codex preview`), then restart Codex or run `/statusline`.
 
 ### "Context jumped to 97%"
 

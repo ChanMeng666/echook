@@ -91,9 +91,9 @@ CODEX_STATUSLINE_PRESETS: Dict[str, List[str]] = {
 }
 
 # Every item ID (and strum alias) Codex accepts, verified against the Rust
-# source at rust-v0.160.1 (latest stable on 2026-10-07); the 0.143-era IDs stay
-# so older installs still validate. echook curates from this set; it cannot render
-# custom text (upstream FR openai/codex#17827 is still open). Kept as data so
+# source at rust-v0.174.0 (latest stable on 2026-12-06); the 0.143-era IDs stay
+# so older installs still validate. echook curates from this set; it does not
+# implement Codex's experimental MCP custom-statusline provider. Kept as data so
 # `statusline codex --items` can reject a typo instead of writing a silent
 # no-op into config.toml.
 CODEX_KNOWN_STATUSLINE_ITEMS = frozenset({
@@ -113,6 +113,8 @@ CODEX_KNOWN_STATUSLINE_ITEMS = frozenset({
     # an older Codex silently ignores them. "thread-title" now falls back to
     # the thread id when unnamed; "thread-name" is omitted when unnamed.
     "permissions", "hostname", "thread-name",
+    # Added since the 0.160.1 sync; present in the 0.174.0 status-line enum.
+    "profile", "provider", "model-provider",
     # terminal_title only (not in the status_line enum).
     "activity", "app-name",
     # Legacy / alias spellings Codex 0.160.1 still parses to the same item

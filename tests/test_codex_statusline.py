@@ -152,8 +152,8 @@ class TestCodexHelpers(unittest.TestCase):
                 with self.subTest(preset=name):
                     self.assertEqual(len(items), len(set(items)), f"{name} has dupes")
 
-    def test_known_items_cover_codex_0_160_1(self):
-        # Canonical IDs + strum aliases read from rust-v0.160.1
+    def test_known_items_cover_codex_0_174_0(self):
+        # Canonical IDs + strum aliases read from rust-v0.174.0
         # (status_line_setup.rs and title_setup.rs).
         canonical = {
             "model", "model-with-reasoning", "reasoning", "current-dir",
@@ -164,10 +164,11 @@ class TestCodexHelpers(unittest.TestCase):
             "used-tokens", "total-input-tokens", "total-output-tokens",
             "thread-credits", "estimated-thread-cost", "thread-id", "fast-mode",
             "raw-output", "thread-name", "thread-title", "workspace-headline",
-            "task-progress", "activity", "app-name",
+            "task-progress", "activity", "app-name", "profile", "provider",
         }
         aliases = {"model-name", "project", "project-root", "status",
-                   "approval", "context-usage", "session-id", "thread", "spinner"}
+                   "approval", "context-usage", "session-id", "thread", "spinner",
+                   "model-provider"}
         known = self.mod.CODEX_KNOWN_STATUSLINE_ITEMS
         self.assertFalse((canonical | aliases) - known)
 
@@ -254,6 +255,14 @@ class TestCodexCli(unittest.TestCase):
         self.assertEqual(rc, 0)
         d = json.loads(out)
         self.assertEqual(d["items"], ["model", "git-branch"])
+
+    def test_apply_new_codex_0_174_status_items(self):
+        rc, out, _ = _run_cli(
+            ["statusline", "codex", "apply", "--items", "profile,provider"],
+            env_extra=self._env(),
+        )
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(json.loads(out)["items"], ["profile", "provider"])
 
     def test_unknown_preset_errors(self):
         rc, out, _ = _run_cli(
