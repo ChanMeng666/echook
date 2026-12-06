@@ -68,7 +68,7 @@ gh pr create --base master --head <branch> --title … --body …
 gh pr checks <number> --watch
 ```
 
-CI is `.github/workflows/smoke.yml`: the unit tests on Ubuntu, Windows and macOS with Python 3.9, 3.12 and 3.13, `build-plugin.sh --check`, and a `plugin-validate` job that installs the latest Claude Code and runs its validator. Read a job's log rather than trusting its colour at least once per release; `gh run view <run> --job <job> --log` shows the test count and the validator's own "Validation passed" line. The CI matrix is the only place the suite runs on Linux and macOS.
+CI is `.github/workflows/smoke.yml`: the unit tests on Ubuntu, Windows and macOS with Python 3.9, 3.12 and 3.13, `build-plugin.sh --check`, and a `plugin-validate` job that installs the latest Claude Code and runs its validator. The validator still runs with `--strict`; `scripts/check-plugin-validation.py` accepts only its known `bin/` warning about the claude.ai directory, from which echook was withdrawn. A different warning or error fails CI. Read a job's log rather than trusting its colour at least once per release; `gh run view <run> --job <job> --log` shows the test count and the validator outcome. The CI matrix is the only place the suite runs on Linux and macOS.
 
 **A `plugin-validate` failure may not be about the plugin.** On 2026-10-30 `npm install -g @anthropic-ai/claude-code` took 10 minutes on the runner and hit the job's timeout, so the validator never ran. Read the log, then `gh run rerun <run> --failed`. Do not merge on the assumption: this job is the only check against the latest Claude Code.
 
