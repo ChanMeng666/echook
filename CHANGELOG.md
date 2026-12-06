@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Reviewed Codex stable 0.174.0's tagged hook schema and status-line enum against the current hook reference. The existing tool matchers still cover shell, unified exec, file edits and MCP tools. The upstream schema exposes 12 events; echook intentionally omits `Interrupt`, and the hook reference's `PreModelRequest` and `PostModelRequest` are not in the stable schema yet.
 - Corrected the Codex status-line documentation: 0.171.0 introduced an experimental MCP provider route for custom content. echook still curates built-in items and does not yet ship a provider.
+- The CI plugin validator now accepts only the known `bin/` warning for claude.ai directory submissions, which echook withdrew in 2026-11. Other strict-validation warnings and errors still fail the job.
 
 **Not yet verified:** the new `fork` notification and status-line items in a live Codex session.
 

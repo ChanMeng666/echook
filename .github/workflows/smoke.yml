@@ -84,10 +84,17 @@ jobs:
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
 
-      - name: Validate plugin (strict)
+      - name: Validate plugin (strict, known directory warning allowed)
         run: |
           claude --version
-          claude plugin validate --strict plugins/audio-hooks
+          set +e
+          claude plugin validate --strict plugins/audio-hooks > "$RUNNER_TEMP/plugin-validation.log" 2>&1
+          result=$?
+          set -e
+          cat "$RUNNER_TEMP/plugin-validation.log"
+          if [ "$result" -ne 0 ]; then
+            python3 scripts/check-plugin-validation.py "$RUNNER_TEMP/plugin-validation.log"
+          fi
 
       - name: Validate marketplace
         run: claude plugin validate .
